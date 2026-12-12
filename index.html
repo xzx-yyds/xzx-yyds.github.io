@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Xiong Zhuxuan · Singular Perturbations &amp; Lean</title>
+<style>
+:root{--paper:#f9f7f0;--ink:#172e43;--muted:#4b5e69;--oxide:#9f4229;--line:#c9ccc4;--thin:#dedfd6;--serif:Georgia,'Times New Roman','Songti SC','Noto Serif CJK SC',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC',sans-serif;--gap:clamp(24px,4.2vw,64px)}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);scroll-padding-top:12px;-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.58 var(--sans);text-rendering:optimizeLegibility}
+h1,h2,h3,p,figure,ul,dl,dd{margin:0}a{color:inherit;text-decoration:none}a,button,summary,input,select{touch-action:manipulation}button,input,select{font:inherit;color:inherit}button,select,summary,input[type=range]{cursor:pointer}button{border:0;background:none;padding:0}a:hover,button:hover,summary:hover{color:var(--oxide)}:focus-visible{outline:2px solid var(--oxide);outline-offset:4px}::selection{background:#e8cbb8;color:#142c3d}svg{display:block;max-width:100%}svg:not(:root){overflow:visible}[hidden]{display:none!important}
+.wrap{width:min(88%,1140px);margin-inline:auto}.skip{position:absolute;z-index:2;top:-10em;padding:.6em 1em;color:var(--paper);background:var(--ink)}.skip:focus{top:8px;left:8px}.mast,.identity,nav,.languages,.links,.formula-row,.legend,.control,.foot,.filters,.result-line{display:flex;align-items:center}.mast{gap:28px;justify-content:space-between;min-height:88px;border-bottom:1px solid var(--line)}.identity{flex:none;gap:12px;font:normal 21px/1.2 var(--serif);letter-spacing:-.03em}.identity svg{width:37px;height:40px}nav{gap:clamp(16px,2.4vw,36px);font-size:14px}nav a,.languages button{padding-block:10px}.languages{gap:14px;font:13px/1.5 var(--mono);color:var(--muted)}.languages button{position:relative}.languages [aria-pressed=true]{color:var(--oxide)}.languages [aria-pressed=true]:after{content:'';position:absolute;bottom:5px;left:0;right:0;height:1.5px;background:currentColor}
+.hero{display:grid;grid-template-columns: .94fr 1.06fr;gap:var(--gap);align-items:center;padding-block:clamp(58px,6.8vw,95px) clamp(60px,7vw,100px)}.hero>*{min-width:0}.kicker,.section-no,.fig-no,.tag,.category,dt{font:12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.085em;color:var(--oxide)}.kicker{display:flex;align-items:center;gap:12px}.kicker:before{content:'';width:30px;flex:none;height:1px;background:currentColor}h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:pretty}h1{font-size:clamp(78px,8.35vw,114px);line-height:.98;letter-spacing:-.045em;margin:28px 0 26px -.04em}h1 i{display:block;font-weight:400;letter-spacing:-.035em}.lede{font:21px/1.52 var(--serif);max-width:24em;text-wrap:pretty}.links{margin-top:30px;flex-wrap:wrap;gap:12px 26px}.link,.reset{display:inline-flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.9;font-weight:500;max-width:100%}.link:after{font-size:1.06em;content:'↗';color:var(--oxide);font-family:var(--sans)}.link.down:after{content:'↓'}.link.up:after{content:'↑'}.link:hover,.reset:hover{border-color:currentColor}.links .down{color:var(--oxide);border-color:currentColor}
+.formula-row{justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:13px;border-bottom:1px solid var(--line)}.formula{font:21px/1.3 var(--serif);white-space:nowrap;letter-spacing:.005em}.formula sub{line-height:0;font-size:.73em}.fig-no{font-size:11px}.graph{width:100%;margin-block:14px 5px}.graph text{font:14px var(--mono);fill:var(--muted)}.graph .math{font:italic 19px var(--serif);fill:var(--ink)}.graph .axis{stroke:#6f7e82;stroke-width:1.1;fill:none}.graph .guide{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}.graph .active{stroke:var(--oxide);stroke-width:3;fill:none}.graph .reference{stroke:#506a7b;stroke-width:1.9;stroke-dasharray:6 5;fill:none}.legend{gap:12px 24px;flex-wrap:wrap;justify-content:center;color:var(--muted);font:12px/1.5 var(--mono)}.legend span{display:inline-flex;align-items:center;gap:8px}.legend span:before{content:'';width:28px;height:0;border-top:2px solid var(--oxide)}.legend span+span:before{border-top:2px dashed #506a7b}.control{gap:16px;margin-block:16px 12px;border-block:1px solid var(--line);padding-block:8px}.control label{font:italic 24px/1 var(--serif)}output{font:16px var(--mono);color:var(--oxide)}input[type=range]{min-width:0;flex:1;margin:0;height:32px;appearance:none;-webkit-appearance:none;background:transparent;accent-color:var(--oxide)}input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--oxide) var(--progress),#c2cac9 var(--progress));height:3px;border-radius:4px}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;background:var(--oxide);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--oxide);width:16px;height:16px;border-radius:50%;margin-top:-6.5px}input[type=range]::-moz-range-track{height:3px;background:#c2cac9}input[type=range]::-moz-range-progress{height:3px;background:var(--oxide)}input[type=range]::-moz-range-thumb{width:13px;height:13px;border:2px solid var(--paper);outline:1px solid var(--oxide);background:var(--oxide);border-radius:50%}figcaption{font-size:13px;line-height:1.55;color:var(--muted);text-wrap:pretty}
+.chapter{display:grid;grid-template-columns: minmax(0, .35fr) minmax(0,1fr);gap:var(--gap);padding-block:55px 69px;border-top:1px solid #8e999b}.section-no{display:block;margin:0 0 12px}h2{font-size:clamp(34px,3.2vw,45px);line-height:1.12;letter-spacing:-.04em;overflow-wrap:anywhere}h3{font-size:27px;line-height:1.25;letter-spacing:-.02em}.research,.projects{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}.research p,.projects p,.intro{color:var(--muted);margin-top:12px;font-size:16px;line-height:1.66;text-wrap:pretty}.vignette{height:48px;width:98px;margin-bottom:17px}.research .vignette{stroke:var(--ink);fill:none;stroke-width:1.7}.research .copper{stroke:var(--oxide)}.research .muted{stroke:#97a2a3;stroke-width:1.1}.project+.project{border-top:1px solid var(--line);margin-top:30px;padding-top:30px}.bibliography .link,.project .link{color:var(--oxide)}.project h3{margin-top:11px}.project .link{margin-top:18px}.projects{display:block}.tag{letter-spacing:.03em;text-transform:none;overflow-wrap:anywhere}.foot{border-top:1px solid var(--line);padding:26px 0 40px;justify-content:space-between;gap:16px;flex-wrap:wrap}.foot span:first-child{font:20px var(--serif)}
+.intro{margin:0 0 22px}.filters{gap:12px;align-items:stretch}.search{position:relative;flex:1;min-width:0}.search svg{position:absolute;left:14px;top:15px;pointer-events:none;color:var(--muted)}.search input,.filters select{appearance:none;-webkit-appearance:none;display:block;width:100%;height:48px;border:1px solid #9fa9aa;border-radius:3px;background:transparent;font-size:16px}.search input{padding:0 12px 0 42px}.search input::placeholder{color:#576771;opacity:1}.filters select{padding:0 36px 0 14px;font-size:14px}.choice{position:relative;max-width:100%}.choice:after{content:'';pointer-events:none;position:absolute;top:18px;right:16px;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}.result-line{justify-content:space-between;gap:12px;margin:12px 0 15px;color:var(--muted);font:13px/1.5 var(--mono)}.reset{color:var(--oxide);font-family:var(--sans)}details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}summary{list-style:none;padding:21px 38px 21px 0;position:relative}summary::-webkit-details-marker{display:none}summary:before,summary:after{content:'';position:absolute;top:50%;right:5px;width:16px;height:1.5px;background:var(--oxide)}summary:after{transform:rotate(90deg)}[open] summary:after{display:none}.category{display:block;font-size:11px;letter-spacing:.06em;margin-bottom:6px}.statement{display:block;font:normal 23px/1.3 var(--serif);letter-spacing:-.01em}dt{color:var(--muted);font-size:11px;margin:18px 0 6px}dt:first-child{margin-top:0}dd{line-height:1.65;font-size:15px}dd code{font:14px/1.6 var(--mono);overflow-wrap:anywhere;user-select:all;display:block;padding:11px 14px;border-left:2px solid var(--oxide);background:#eeeee7}.source{margin:16px 0 24px;color:var(--oxide)}#empty{border-top:1px solid var(--line);padding-top:20px;font:21px/1.45 var(--serif)}
+.bibliography{min-width:0;overflow-wrap:anywhere}.provenance,.kinds,.record-links,.group-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 20px}.provenance{font-size:14px;color:var(--muted);justify-content:space-between}.provenance time{font:13px var(--mono)}.kinds{margin:14px 0 28px;gap:4px 7px}.kinds button{font-size:14px;line-height:1.4;padding:9px 14px;border:1px solid var(--line);border-radius:24px}.kinds [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}.kinds [aria-pressed=false]:hover{border-color:var(--oxide)}.pub-group:not([hidden])+.pub-group{margin-top:34px}.group-heading{gap:4px 14px;border-bottom:1px solid #8e999b;padding-bottom:10px}.group-heading h3{font-size:25px}.group-heading span,.pub-meta,.edition{color:var(--oxide);font:12px/1.5 var(--mono)}.pub-meta,.edition{display:block;letter-spacing:.025em}.pub-title{display:block;font:normal clamp(21px,1.8vw,25px)/1.31 var(--serif);letter-spacing:-.01em;text-wrap:pretty;hyphens:auto;margin-top:6px}.pub-group summary{padding-block:18px}.pub-group details[open] summary{padding-bottom:12px}.entry{margin-bottom:20px}.edition{margin-bottom:6px}.authors{font-size:15px}.citation{color:var(--muted);margin:4px 0 8px;font-size:14px}.record-links{gap:6px 21px}.record-links a{min-width:0}.record-links .doi{font:13px/1.95 var(--mono)}.entry+.entry{padding-top:17px;border-top:1px dashed var(--line)}.entry .pub-title{margin:6px 0 12px}.pub-note{color:var(--muted);border-left:2px solid var(--oxide);padding-left:12px;margin-top:12px;font-size:13px;text-wrap:pretty}.pub-group summary:before,.pub-group summary:after{top:26px}
+:lang(zh) .lede{line-height:1.75;font-size:20px}:lang(zh) h2,:lang(zh) h3:lang(zh){letter-spacing:.025em}:lang(zh) .research p,:lang(zh) .projects p,:lang(zh) dd{line-height:1.85}:lang(zh) .statement{font-size:21px}html[lang=ru] .lede{font-size:20px}html[lang=ru] h2{font-size:clamp(31px,2.7vw,40px)}
+@media(min-width:861px) and (max-width:1050px){.wrap{width:92%}.hero{gap:32px}.mast{gap:16px}nav{gap:16px;font-size:13px}.languages{gap:11px}.chapter{gap:32px}html[lang=ru] .filters{flex-direction:column}}
+@media(max-width:860px){.mast{display:grid;grid-template-columns:1fr auto;gap:0;padding:16px 0 6px}.mast nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:0 16px;flex-wrap:wrap;margin-top:8px}.hero{grid-template-columns:1fr;gap:48px;padding-block:52px}.lede{max-width:30em}.graph{margin-block:16px 4px}figure{width:min(100%,600px);justify-self:center}h1{font-size:clamp(65px,10.6vw,89px)}h1 i{display:inline}.chapter{grid-template-columns:minmax(0,1fr);gap:32px;padding:38px 0 48px}.chapter header{display:flex;gap:16px;align-items:baseline}.section-no{margin:0;white-space:nowrap}.research{gap:30px}.vignette{margin-bottom:12px}.filters{flex-wrap:wrap}.filters .search{flex-basis:260px}}
+@media(max-width:580px){.wrap{width:89%}.identity{font-size:18px;gap:7px}.identity svg{width:29px;height:33px}.languages{gap:12px;font-size:12px}.mast nav{font-size:13px;gap:0 8px}html[lang=ru] nav{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}html[lang=ru] nav a{padding:6px 0}.hero{gap:38px;padding:43px 0}.kicker,.tag{font-size:11px}h1{font-size:clamp(64px,18vw,88px);margin:21px 0}h1 i{display:block}.lede,html[lang=ru] .lede,:lang(zh) .lede{font-size:19px}.links{margin-top:22px;gap:10px 20px}.formula{font-size:18px}.formula-row{gap:6px 12px}.fig-no{font-size:10px}.graph text{font-size:18px}.graph .math{font-size:22px}.graph .active{stroke-width:3.75}.graph .reference{stroke-width:2.6}.legend{font-size:11px;gap:6px 16px}.control{gap:12px;padding-block:6px;margin-block:13px 10px}.research{grid-template-columns:1fr}.research article+article{padding-top:24px;border-top:1px solid var(--thin)}h3{font-size:24px}#publications{gap:21px}.kinds{gap:6px;margin:12px 0 23px}.kinds button{padding:8px 11px;font-size:13px}.group-heading h3{font-size:22px}.pub-title{font-size:20px}.pub-group summary{padding-right:25px}.pub-group summary:before,.pub-group summary:after{right:1px;width:14px}.record-links{gap:6px 15px}.provenance{gap:2px 10px}.research p,.projects p,.intro{font-size:15px}.filters{flex-direction:column}.filters .search{flex-basis:auto}.category,dt{font-size:11px}.statement{font-size:21px}.foot{padding:24px 0 32px}.foot span:first-child{font-size:18px}}
+@media(max-width:375px){.identity{font-size:17px}.languages{gap:9px}.mast nav{font-size:12px}.kicker{font-size:10px}.links .link{font-size:13px}.legend{font-size:10.5px}.legend span:before{width:20px}h2{font-size:31px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}a,button,summary{transition:color .14s ease,border-color .14s ease}}
+@media print{.languages,nav,.filters,.result-line,.control,.links,.foot{display:none}.wrap{width:100%}.hero,.chapter{padding-block:24px}figure,details,.project{break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<header class="wrap mast">
+  <a class="identity" href="#top"><svg aria-hidden="true" viewBox="0 0 42 46" fill="none"><path d="M4 35H38M14 42V4" stroke="#94a0a0" stroke-width="1"/><path d="M35 10C25 1 11 12 16 19C19 23 30 23 29 20C28 17 10 21 9 30C8 41 25 41 34 31" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="35" cy="10" r="3.6" fill="#9f4229"/></svg>Xiong Zhuxuan</a>
+  <nav data-aria="nav"><a href="#research" data-t="research">Research</a><a href="#publications" data-t="papers">Publications</a><a href="#theorems" data-t="theorems">Theorems</a><a href="#projects" data-t="projects">Projects</a></nav>
+  <div class="languages" role="group" data-aria="language"><button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" lang="zh" aria-label="中文" aria-pressed="false">中文</button><button type="button" lang="ru" aria-label="Русский" aria-pressed="false">РУ</button></div>
+</header>
+<main class="wrap" id="main">
+  <div class="hero">
+    <div><p class="kicker" data-t="field">Singular perturbations · Lean 4</p>
+      <h1 lang="en">Xiong <i>Zhuxuan</i></h1>
+      <p class="lede" data-t="bio">I study thin layers in singularly perturbed reaction–diffusion–advection equations and formalize results in Lean 4.</p>
+      <div class="links"><a class="link down" href="#theorems" data-t="explore">Browse Lean theorems</a><a class="link" href="https://github.com/xzx-yyds" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    </div>
+    <figure aria-labelledby="fig-title" aria-describedby="caption">
+      <div class="formula-row"><span class="fig-no" id="fig-title" data-t="figure">Fig. 01 · Interior layer</span><span class="formula"><i>U</i><sub>ε</sub>(<i>x</i>) = tanh((<i>x</i> − ½) / ε)</span></div>
+      <svg class="graph" viewBox="0 0 520 254" role="img" aria-labelledby="graph-title graph-desc">
+        <title id="graph-title" data-t="graphTitle">An interior transition at x = ½</title><desc id="graph-desc" data-t="graphDesc">As ε decreases, the solid curve rises more steeply from −1 to 1. The dashed curve has fixed ε = 0.25.</desc>
+        <path class="guide" d="M44 32H484M44 206H484M154 32V206M374 32V206M484 32V206"/>
+        <rect id="band" y="32" height="174" fill="#b15635" fill-opacity=".075"/>
+        <path d="M264 18V218" stroke="#9b7866" stroke-width="1.2" stroke-dasharray="5 5"/>
+        <path class="axis" d="M33 119H505l-7 -4m7 4 -7 4M44 218V10l-4 7m4 -7 4 7M39 32h10M39 206h10M154 115v8M264 115v8M374 115v8M484 115v8"/>
+        <g text-anchor="end"><text x="33" y="38">1</text><text x="33" y="140">0</text><text x="33" y="212">−1</text></g>
+        <g text-anchor="middle"><text x="154" y="143">0.25</text><text x="264" y="240">0.50</text><text x="374" y="143">0.75</text><text x="484" y="143">1</text></g>
+        <text x="505" y="106" class="math">x</text><text x="58" y="20" class="math">U<tspan dy="4" font-size=".75em">ε</tspan></text>
+        <path id="ref-curve" class="reference"/><path id="curve" class="active"/><circle cx="264" cy="119" r="4.7" stroke="#f9f7f0" stroke-width="1.8" fill="#9f4229"/>
+      </svg>
+      <div class="legend"><span data-t="active">Variable ε</span><span>ε = 0.25</span></div>
+      <div class="control"><label for="epsilon">ε</label><input id="epsilon" type="range" min="0.01" max="0.20" step="0.01" value="0.06" data-aria="epsilon" aria-describedby="caption"><output for="epsilon" id="value">0.06</output></div>
+      <figcaption id="caption" data-t="caption">Decrease ε to narrow the transition. This is an illustration, not data from a paper or a solution of the PDE.</figcaption>
+    </figure>
+  </div>
+  <section class="chapter" id="research" aria-labelledby="research-title">
+    <header><span class="section-no">01</span><h2 id="research-title" data-t="research">Research</h2></header>
+    <div class="research"><article>
+      <svg class="vignette" aria-hidden="true" viewBox="0 0 98 48"><path d="M3 42H95M6 4V44M92 4V44" class="muted"/><path d="M6 23H92" class="muted" stroke-dasharray="3 3"/><path d="M6 5C8 22 17 23 31 23H64C83 23 89 26 92 40"/><path class="copper" d="M6 5C6 22 9 23 18 23H70C89 23 91 23 92 40"/></svg>
+      <h3 data-t="layers">Asymptotic analysis</h3><p data-t="layersText">Where does a solution change rapidly as ε tends to zero? I study asymmetric boundary layers and transition layers in the interior of a domain.</p>
+    </article><article>
+      <svg class="vignette" aria-hidden="true" viewBox="0 0 98 48"><path class="muted" d="M2 42H96"/><path d="M6 6V36M6 21H26"/><text x="34" y="29" fill="currentColor" stroke="none" font-family="Georgia,serif" font-size="24">∀</text><text x="55" y="29" fill="#9f4229" stroke="none" font-family="Georgia,serif" font-style="italic" font-size="24">ε</text><text x="68" y="28" fill="currentColor" stroke="none" font-family="Georgia,serif" font-size="20">&gt;0</text></svg>
+      <h3 data-t="formal">Formalization in Lean 4</h3><p data-t="formalText">I formalize existence and comparison theorems, and estimates that make explicit which constants are independent of ε.</p>
+    </article></div>
+  </section>
+  <section class="chapter" id="publications" aria-labelledby="papers-title">
+    <header><span class="section-no">02</span><h2 id="papers-title" data-t="papers">Publications</h2></header>
+    <div class="bibliography">
+      <div class="provenance">
+        <span><span data-t="from">Source</span> · <a class="link" href="https://istina.msu.ru/workers/805992621/publications/#articles" target="_blank" rel="noopener noreferrer">ISTINA</a></span>
+        <span><span data-t="snapshot">Snapshot</span> · <time datetime="2026-12-12">2026-12-12</time></span>
+      </div>
+      <div class="kinds" role="group" data-aria="pubFilter" hidden>
+        <button type="button" aria-pressed="true" data-kind="all" data-t="allPubs">All</button>
+        <button type="button" aria-pressed="false" data-kind="journals" data-t="journals">Journals</button>
+        <button type="button" aria-pressed="false" data-kind="volumes" data-t="volumes">Collections</button>
+        <button type="button" aria-pressed="false" data-kind="abstracts" data-t="abstracts">Abstracts</button>
+      </div>
+      <section id="journals" class="pub-group" aria-labelledby="journals-title">
+        <div class="group-heading"><h3 id="journals-title" data-t="journalTitle">Journal articles</h3><span data-t="threeRecords">3 records</span></div>
+        <details>
+          <summary><span class="pub-meta">2026</span><span class="pub-title" lang="en">Periodic Contrast Structures in Singularly Perturbed Reaction–Diffusion–Advection Equations with Discontinuous Coefficients</span></summary>
+          <div class="entry">
+            <p class="authors" lang="en">Volkov V.T., Orlov A.O., Zhuxuan Xiong, Li Zhiqiang</p>
+            <p class="citation" lang="ru">Вестник Московского университета. Серия 3: Физика, астрономия 81(6)</p>
+            <div class="record-links"><a class="link" href="https://istina.msu.ru/publications/article/830599486/" target="_blank" rel="noopener noreferrer" data-t="record">ISTINA record</a></div>
+          </div>
+        </details>
+        <details open>
+          <summary><span class="pub-meta">2026 · <span data-t="versions">One article in English and Russian</span></span><span class="pub-title" lang="en">Asymmetric boundary layers in a singularly perturbed reaction–diffusion–advection problem in a two-dimensional domain</span></summary>
+          <div class="entry">
+            <span class="edition" data-t="english">English version</span>
+            <p class="authors" lang="en">Orlov A.O., Zhuxuan Xiong, Li Zhiqiang, Volkov V.T.</p>
+            <p class="citation" lang="en">Theoretical and Mathematical Physics 228(3), 1600–1612</p>
+            <div class="record-links"><a class="link" href="https://istina.msu.ru/publications/article/825385442/" target="_blank" rel="noopener noreferrer" data-t="record">ISTINA record</a><a class="link doi" href="https://doi.org/10.1134/S0040577926090084" target="_blank" rel="noopener noreferrer"><span>DOI 10.1134/S0040577926090084</span></a></div>
+          </div>
+          <div class="entry">
+            <span class="edition" data-t="russian">Russian version</span>
+            <p class="pub-title" lang="ru">Асимметричные пограничные слои в сингулярно возмущенной задаче реакции-диффузии-адвекции в двумерной области</p>
+            <p class="authors" lang="ru">Волков Владимир Тарасович, Орлов Андрей Олегович, Сюн Чжусюань, Ли Чжицян</p>
+            <p class="citation" lang="ru">Теоретическая и математическая физика 228(3), 586–600</p>
+            <div class="record-links"><a class="link" href="https://istina.msu.ru/publications/article/823776206/" target="_blank" rel="noopener noreferrer" data-t="record">ISTINA record</a><a class="link doi" href="https://doi.org/10.4213/tmf11139" target="_blank" rel="noopener noreferrer"><span>DOI 10.4213/tmf11139</span></a><a class="link" href="https://www.mathnet.ru/php/archive.phtml?jrnid=tmf&amp;option_lang=rus&amp;paperid=11139&amp;wshow=paper" target="_blank" rel="noopener noreferrer">Math-Net</a></div>
+            <p class="pub-note" data-t="orderNote">The author order for the Russian version follows the ISTINA record and differs from Math-Net.</p>
+          </div>
+        </details>
+      </section>
+      <section id="volumes" class="pub-group" aria-labelledby="volumes-title">
+        <div class="group-heading"><h3 id="volumes-title" data-t="volumeTitle">Article in a collection</h3><span data-t="oneRecord">1 record</span></div>
+        <details>
+          <summary><span class="pub-meta">2026</span><span class="pub-title" lang="ru">Асимметричные пограничные слои в сингулярно возмущенной задаче «реакция–диффузия–адвекция» в кольце</span></summary>
+          <div class="entry">
+            <p class="authors" lang="ru">Орлов А.О., Волков В.Т., Чжусюань Сюн</p>
+            <p class="citation" lang="ru">Материалы Воронежской международной весенней математической школы «Современные методы теории краевых задач. Понтрягинские чтения—XXXVII». Часть 1. Итоги науки и техн. Соврем. мат. и ее прил. Темат. обз. 250, 44–54</p>
+            <div class="record-links"><a class="link" href="https://istina.msu.ru/publications/article/828947501/" target="_blank" rel="noopener noreferrer" data-t="record">ISTINA record</a><a class="link doi" href="https://doi.org/10.36535/2782-4438-2026-250-44-54" target="_blank" rel="noopener noreferrer"><span>DOI 10.36535/2782-4438-2026-250-44-54</span></a><a class="link" href="https://www.mathnet.ru/php/archive.phtml?jrnid=into&amp;option_lang=rus&amp;paperid=1435&amp;wshow=paper" target="_blank" rel="noopener noreferrer">Math-Net</a></div>
+          </div>
+        </details>
+      </section>
+      <section id="abstracts" class="pub-group" aria-labelledby="abstracts-title">
+        <div class="group-heading"><h3 id="abstracts-title" data-t="abstractTitle">Conference abstracts</h3><span data-t="threeRecords">3 records</span></div>
+        <details>
+          <summary><span class="pub-meta" data-t="dateNote">Conference and proceedings: 2026 · ISTINA year: 2027</span><span class="pub-title" lang="ru">Асимптотический анализ асимметричных пограничных слоев в задаче реакция-диффузия-адвекция</span></summary>
+          <div class="entry">
+            <p class="authors" lang="ru">Орлов Андрей Олегович, Сюн Ч., Ли Чжицян, Волков Владимир Тарасович</p>
+            <p class="citation" lang="ru">Современные методы теории краевых задач. Понтрягинские чтения XXXVII, Воронеж, 30 апреля – 4 мая 2026 г., Изд. дом ВГУ, 2026, 237–238</p>
+            <div class="record-links"><a class="link" href="https://istina.msu.ru/publications/article/831069620/" target="_blank" rel="noopener noreferrer" data-t="record">ISTINA record</a></div>
+          </div>
+        </details>
+        <details>
+          <summary><span class="pub-meta">2026</span><span class="pub-title" lang="ru">Асимметричные пограничные слои в сингулярно возмущенной задаче реакция-диффузия-адвекция в кольце</span></summary>
+          <div class="entry">
+            <p class="authors" lang="ru">Волков В.Т., Орлов А.О., Сюн Чжусюань</p>
+            <p class="citation" lang="ru">Актуальные проблемы электродинамики имени А.Г. Свешникова – 2026, Москва, 17–18 ноября 2026 г., Сборник тезисов докладов: часть 2, 70–71</p>
+            <div class="record-links"><a class="link" href="https://istina.msu.ru/publications/article/830903822/" target="_blank" rel="noopener noreferrer" data-t="record">ISTINA record</a></div>
+          </div>
+        </details>
+        <details>
+          <summary><span class="pub-meta">2025</span><span class="pub-title" lang="ru">Задача граничного управления для уравнения реакция-диффузия-адвекция с разрывными коэффициентами</span></summary>
+          <div class="entry">
+            <p class="authors" lang="ru">Волков В.Т., Ли Чижицян, Орлов А.О., Сюн Чжусюань</p>
+            <p class="citation" lang="ru">Тихоновские чтения – 2025, Издательский дом МГУ, 90–91</p>
+            <div class="record-links"><a class="link" href="https://istina.msu.ru/publications/article/806179200/" target="_blank" rel="noopener noreferrer" data-t="record">ISTINA record</a></div>
+          </div>
+        </details>
+      </section>
+    </div>
+  </section>
+  <section class="chapter" id="theorems" aria-labelledby="lean-title">
+    <header><span class="section-no">03</span><h2 id="lean-title" data-t="leanTitle">Lean theorems</h2></header>
+    <div>
+      <p class="intro" data-t="intro">Four selected results from the one-dimensional framework. Search these summaries by text or declaration name; the search does not check hypotheses.</p>
+      <div class="filters" role="search" data-aria="theorems">
+        <div class="search"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m12.4 12.4 5.7 5.7"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" data-aria="search" placeholder="Keyword or declaration name"></div>
+        <div class="choice"><select id="filter" data-aria="filter"><option value="" data-t="all">All conclusions</option><option value="unique" data-t="unique">Existence &amp; uniqueness</option><option value="error" data-t="error">Error estimate</option><option value="exist" data-t="exist">Existence</option><option value="compare" data-t="compare">Comparison</option></select></div>
+      </div>
+      <div class="result-line"><span id="count" role="status" aria-live="polite"></span><button type="button" class="reset" data-t="clear">Clear filters</button></div>
+      <div id="results"></div><p id="empty" hidden data-t="empty">No match. Try a shorter keyword or clear the filters.</p>
+    </div>
+  </section>
+  <section class="chapter" id="projects" aria-labelledby="projects-title">
+    <header><span class="section-no">04</span><h2 id="projects-title" data-t="projects">Projects</h2></header>
+    <div class="projects"><article class="project"><span class="tag">singular-perturbation-framework</span><h3 data-t="framework">Singular perturbations in Lean 4</h3><p data-t="frameworkText">A library of formal results for singular perturbation problems, including the one-dimensional theorems listed above.</p><a class="link" href="https://github.com/xzx-yyds/singular-perturbation-framework" target="_blank" rel="noopener noreferrer" data-t="repo">View repository</a></article>
+    <article class="project"><span class="tag">math-research-skills</span><h3 data-t="tools">Mathematical research tools</h3><p data-t="toolsText">A collection of reusable skills for mathematical research.</p><a class="link" href="https://github.com/xzx-yyds/math-research-skills" target="_blank" rel="noopener noreferrer" data-t="repo">View repository</a></article></div>
+  </section>
+</main>
+<footer class="wrap foot"><span>Xiong Zhuxuan</span><a class="link up" href="#top" data-t="top">Back to top</a></footer>
+<script>
+'use strict';
+(() => {
+const $ = selector => document.querySelector(selector);
+const slider = $('#epsilon');
+function curve(e) {
+  const points=[];
+  for(let i=0;i<=880;i++){
+    const x=i/880;
+    const y=119-87*Math.tanh((x-.5)/e);
+    points.push((i?'L':'M')+(44+440*x).toFixed(1)+' '+y.toFixed(3));
+  }
+  return points.join('');
+}
+function draw(){
+  const e=slider.valueAsNumber;
+  slider.style.setProperty('--progress',100*(e-Number(slider.min))/(Number(slider.max)-Number(slider.min))+'%');
+  $('#value').value=e.toFixed(2);
+  $('#curve').setAttribute('d',curve(e));
+  $('#band').setAttribute('x',264-440*e);
+  $('#band').setAttribute('width',880*e);
+}
+$('#ref-curve').setAttribute('d',curve(.25));
+slider.addEventListener('input',draw);draw();
+const texts={
+  en:{title:'Singular Perturbations & Lean',nav:'Main navigation',language:'Language',epsilon:'Adjust ε',search:'Keyword or declaration name',filter:'Conclusion type'},
+  zh:{title:'奇异摄动与 Lean',nav:'主导航',language:'语言',skip:'跳到正文',research:'研究',papers:'成果',theorems:'定理检索',projects:'项目',field:'奇异摄动 · Lean 4',bio:'我研究奇异摄动反应–扩散–对流方程中薄层的形成，并用 Lean 4 形式化相关数学结果。',explore:'检索 Lean 定理',figure:'图 01 · 内部过渡层',graphTitle:'x = ½ 处的内部过渡层',graphDesc:'ε 越小，实线从 −1 到 1 的过渡越陡。虚线对应固定的 ε = 0.25。',active:'可调 ε',epsilon:'调节 ε',caption:'减小 ε，过渡层随之变窄。此函数仅作示意，不是论文数据，也不是所研究方程的解。',layers:'渐近分析',layersText:'当 ε 趋于零时，解会在哪里急剧变化？我关注边界附近的非对称边界层，以及区域内部的过渡层。',formal:'Lean 4 形式化',formalText:'我用 Lean 4 形式化存在性定理、比较定理和误差估计，明确估计中的哪些常数可以不依赖于 ε。',leanTitle:'Lean 定理检索',intro:'仅收录一维框架中的 4 条精选定理。可按摘要中的关键词或声明名检索，不自动判定假设是否成立。',search:'关键词或 Lean 声明名',filter:'结论类型',all:'全部结论',unique:'存在唯一性',error:'误差估计',exist:'存在性',compare:'比较原理',clear:'清空筛选',empty:'没有匹配的定理。请缩短关键词或清空筛选。',framework:'奇异摄动 Lean 4 框架',frameworkText:'奇异摄动问题的形式化定理库，包含上面列出的一维问题定理。',tools:'数学研究工具',toolsText:'一组可在数学研究中复用的技能与工作方法。',repo:'查看代码仓库',top:'回到顶部'},
+  ru:{title:'Сингулярные возмущения и Lean',nav:'Навигация',language:'Язык',skip:'К содержанию',research:'Исследования',papers:'Публикации',theorems:'Теоремы',projects:'Проекты',field:'Сингулярные возмущения · Lean 4',bio:'Я изучаю формирование тонких слоёв в сингулярно возмущённых уравнениях реакции–диффузии–адвекции и формализую результаты в Lean 4.',explore:'К теоремам Lean',figure:'Рис. 01 · Внутренний слой',graphTitle:'Внутренний переходный слой при x = ½',graphDesc:'При уменьшении ε переход от −1 к 1 становится круче. Пунктир соответствует ε = 0.25.',active:'Переменное ε',epsilon:'Изменить ε',caption:'При уменьшении ε слой сужается. Функция служит иллюстрацией. Это не данные из статей и не решение исследуемого уравнения.',layers:'Асимптотический анализ',layersText:'Где решение резко меняется при ε → 0? Я изучаю асимметричные пограничные слои и переходные слои внутри области.',formal:'Формализация в Lean 4',formalText:'Я формализую теоремы существования и сравнения, а также оценки погрешности с явным указанием констант, не зависящих от ε.',leanTitle:'Теоремы Lean',intro:'Здесь собраны только четыре теоремы из библиотеки для одномерных задач. Поиск по описанию или имени декларации не проверяет выполнение условий.',search:'Ключевое слово или имя',filter:'Тип заключения',all:'Все заключения',unique:'Существование и единственность',error:'Оценка погрешности',exist:'Существование',compare:'Сравнение',clear:'Сбросить фильтры',empty:'Ничего не найдено. Сократите запрос или сбросьте фильтры.',framework:'Сингулярные возмущения в Lean 4',frameworkText:'Библиотека формализованных теорем для сингулярно возмущённых задач, в том числе приведённых выше одномерных результатов.',tools:'Инструменты для математических исследований',toolsText:'Набор навыков и приёмов для повторного использования в математических исследованиях.',repo:'Репозиторий',top:'Наверх'}
+};
+texts.en.pubFilter='Filter publications by type';
+Object.assign(texts.zh,{
+  from:'资料来源',snapshot:'快照',pubFilter:'按成果类型筛选',allPubs:'全部',journals:'期刊',volumes:'论文集',abstracts:'会议摘要',
+  journalTitle:'期刊论文',volumeTitle:'论文集文章',abstractTitle:'会议摘要',threeRecords:'3 条题录',oneRecord:'1 条题录',
+  record:'ISTINA 题录',versions:'同一篇文章的英、俄文版',english:'英文版',russian:'俄文版',
+  orderNote:'俄文版的作者顺序按 ISTINA 题录列出，与 Math-Net 不同。',dateNote:'会议及文集：2026 · ISTINA 题录年份：2027'
+});
+Object.assign(texts.ru,{
+  from:'Источник',snapshot:'Данные на',pubFilter:'Фильтр по типу публикации',allPubs:'Все',journals:'Журналы',volumes:'Сборники',abstracts:'Тезисы',
+  journalTitle:'Статьи в журналах',volumeTitle:'Статья в сборнике',abstractTitle:'Тезисы докладов',threeRecords:'3 записи',oneRecord:'1 запись',
+  record:'Запись в ISTINA',versions:'Одна статья на английском и русском языках',english:'Английская версия',russian:'Русская версия',
+  orderNote:'Порядок авторов русской версии приведён по записи в ISTINA и отличается от указанного на Math-Net.',dateNote:'Конференция и сборник: 2026 · Год в ISTINA: 2027'
+});
+const kinds=document.querySelectorAll('.kinds button');
+const groups=document.querySelectorAll('.pub-group');
+kinds.forEach(button=>button.addEventListener('click',()=>{
+  const kind=button.dataset.kind;
+  kinds.forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+  groups.forEach(group=>group.hidden=kind!=='all' && group.id!==kind);
+}));
+$('.kinds').hidden=false;
+const labels=[...document.querySelectorAll('[data-t]')];
+labels.forEach(el=>{texts.en[el.dataset.t]=el.textContent;});
+let lang='en';
+function localize(next){
+  lang=next;
+  const t=texts[lang];
+  document.documentElement.lang=lang;
+  document.title='Xiong Zhuxuan · '+t.title;
+  labels.forEach(el=>el.textContent=t[el.dataset.t]);
+  document.querySelectorAll('[data-aria]').forEach(el=>el.setAttribute('aria-label',t[el.dataset.aria]));
+  document.querySelectorAll('.languages button').forEach(el=>el.setAttribute('aria-pressed',String(el.lang===lang)));
+  $('#query').placeholder=t.search;
+  render();
+}
+document.querySelectorAll('.languages button').forEach(el=>el.addEventListener('click',()=>localize(el.lang)));
+const sourceRoot='https://github.com/xzx-yyds/singular-perturbation-framework/blob/b79da95923dfb6b421d608b4cbe2fda63ef417d5/SingularPerturbation/Framework/OneDim/';
+const headings={
+  en:['Hypotheses · summary','Conclusion','Lean declaration name','View source','results'],
+  zh:['条件摘要','结论','Lean 声明名','查看源码','条定理'],
+  ru:['Условия · кратко','Заключение','Имя декларации в Lean','Исходный код','теоремы']
+};
+const theorems=[
+  {type:'unique',name:'M7a1D.elliptic_1d_drift_transmission_exists_unique',file:'DriftTransmission.lean#L79',keywords:'interface elliptic transmission 椭圆 界面 задача сопряжения',
+    en:['Transmission problem with drift',
+        'Two fixed adjacent intervals, positive diffusion coefficients and flux weights, C¹ drifts, continuous nonnegative reaction coefficients and continuous sources.',
+        'A solution pair exists. Any two solution pairs agree on their respective closed physical intervals (EqOn).'],
+    zh:['含漂移项的传输问题',
+        '固定两个相邻区间。扩散系数和通量权为正，漂移为 C¹，反应系数非负且连续，源项连续。',
+        '存在解对。任意两个解对在各自对应的闭区间上相等（EqOn），即唯一性限于各侧的物理区间。'],
+    ru:['Задача сопряжения с дрейфом',
+        'Два фиксированных соседних отрезка, положительные коэффициенты диффузии и веса потоков, дрейфы класса C¹, непрерывные неотрицательные коэффициенты реакции и непрерывные источники.',
+        'Существует пара решений. Любые две такие пары совпадают на соответствующих замкнутых физических отрезках (EqOn).']},
+  {type:'error',name:'M7a1D.Asymptotics.two_region_interior_layer_asymptotic_error',file:'BoundaryLayerTools.lean#L410',keywords:'epsilon O(ε) O(epsilon) uniform 一致 渐近 内层 асимптотика',
+    en:['Uniform error for an interior transition layer',
+        'Fixed data and a common ε > 0. On both sides the drift, reaction coefficient and source are C¹. Reaction coefficients are nonnegative, flux weights are positive, and the drifts are uniformly separated from zero: negative on the left and positive on the right.',
+        'There is a C ≥ 0 independent of ε such that for every ε > 0, the function-value error for the same solution pair is at most Cε on each closed side. The estimate does not cover derivatives.'],
+    zh:['内部过渡层的一致误差估计',
+        '固定数据，两侧共用 ε > 0。两侧漂移、反应系数和源项均为 C¹，反应系数非负，通量权为正。左侧漂移严格为负，右侧严格为正，且两者与零有统一的正距离。',
+        '存在与 ε 无关的 C ≥ 0，使得对所有 ε > 0，同一解对在两侧闭区间上的函数值误差均不超过 Cε。不含导数误差。'],
+    ru:['Равномерная оценка погрешности для внутреннего переходного слоя',
+        'Данные фиксированы, ε > 0 общее для обеих сторон. Дрейф, коэффициент реакции и источник с каждой стороны принадлежат C¹. Реакция неотрицательна, веса потоков положительны. Дрейф отрицателен слева и положителен справа, причём равномерно отделён от нуля.',
+        'Существует C ≥ 0, не зависящая от ε, такая, что при всех ε > 0 для той же пары решений погрешность значений функций на каждом замкнутом отрезке не превосходит Cε. Производные эта оценка не охватывает.']},
+  {type:'exist',name:'M7a1D.elliptic_1d_drift_single_corner_barrier_exists',file:'DriftCornerDirichlet.lean#L97',keywords:'upper lower subsolution supersolution Dirichlet 狄利克雷 折点 椭圆 барьеры',
+    en:['Dirichlet problem with one corner in each barrier',
+        'Positive diffusion, C¹ drift and ordered lower and upper solutions with one corner each. The endpoint values and slope jumps have the required order and direction. The piecewise inequalities and the reaction conditions between the barriers hold.',
+        'A solution exists between the barriers. This result does not imply uniqueness.'],
+    zh:['上下解各有一个折角的 Dirichlet 问题',
+        '正扩散，C¹ 漂移。上下解有序且各有一个折角，端值次序和斜率跳跃方向满足要求，分段不等式及上下解之间的反应项条件成立。',
+        '存在位于上下解之间的解。此定理不推出唯一性。'],
+    ru:['Задача Дирихле с одним изломом у каждого барьера',
+        'Диффузия положительна, дрейф класса C¹. Упорядоченные нижнее и верхнее решения имеют по одному излому. Соблюдены порядок значений на концах, направления скачков производных, неравенства по частям и условия на реакцию между барьерами.',
+        'Между нижним и верхним решениями существует решение. Единственность из теоремы не следует.']},
+  {type:'compare',name:'M7a1D.Transmission.squeeze',file:'TransmissionWeakComparison.lean#L300',keywords:'weak comparison squeeze 传输 弱比较 双侧 оценка сравнение',
+    en:['Pointwise bounds across an interface',
+        'Positive diffusion and flux weights, bounded drifts and nonnegative reaction coefficients. Three profiles for the same problem have the required regularity and are continuous across the interface. Two ComparisonLE relations hold, including the reversed ordering of the flux jumps.',
+        'On each closed side, the middle profile lies pointwise between the other two. This does not prove existence.'],
+    zh:['界面两侧的逐点夹逼',
+        '正扩散、正通量权、漂移有界、反应系数非负。同一问题的三个剖面满足正则性要求，且在界面处连续。两份 ComparisonLE 均成立，其中包含通量跳跃的反向次序。',
+        '在两侧闭区间上，中间剖面逐点夹在另两个剖面之间。此定理不证明存在性。'],
+    ru:['Поточечные оценки по обе стороны границы раздела',
+        'Диффузия и веса потоков положительны, дрейф ограничен, реакция неотрицательна. Три профиля одной задачи обладают требуемой регулярностью и непрерывны на границе раздела. Выполнены два соотношения ComparisonLE, включая обратный порядок скачков потоков.',
+        'На каждом замкнутом отрезке средний профиль поточечно заключён между двумя другими. Это не доказывает существование.']}
+];
+const query=$('#query'),filter=$('#filter'),list=$('#results');
+function normalized(value){return value.normalize('NFKC').toLowerCase().replace(/ё/g,'е');}
+function append(parent,tag,text,cls){
+  const node=document.createElement(tag);
+  if(cls) node.className=cls;
+  if(text) node.textContent=text;
+  parent.append(node);
+  return node;
+}
+const rows=theorems.map(item=>{
+  const body=append(list,'details');
+  const summary=append(body,'summary');
+  const category=append(summary,'span',null,'category');
+  const title=append(summary,'span',null,'statement');
+  const dl=append(body,'dl');
+  const cells=Array.from({length:3},()=>[append(dl,'dt'),append(dl,'dd')]);
+  append(cells[2][1],'code',item.name);
+  const link=append(body,'a',null,'source link');
+  link.href=sourceRoot+item.file;link.target='_blank';link.rel='noopener noreferrer';
+  const index=normalized([item.name,item.file,item.keywords,...Object.keys(texts).flatMap(l=>[texts[l][item.type],...item[l]])].join(' '));
+  return {item,body,index,translate(){
+    const [name,conditions,result]=item[lang];
+    category.textContent=texts[lang][item.type];title.textContent=name;
+    cells.forEach(([dt],i)=>dt.textContent=headings[lang][i]);
+    cells[0][1].textContent=conditions;cells[1][1].textContent=result;
+    link.textContent=headings[lang][3];
+  }};
+});
+function search(){
+  const tokens=normalized(query.value.trim()).split(/\s+/);
+  let count=0;
+  for(const row of rows){
+    row.body.hidden=!!(filter.value && filter.value!==row.item.type)||!tokens.every(word=>row.index.includes(word));
+    if(!row.body.hidden) count++;
+  }
+  $('#count').textContent=count+' / '+rows.length+' '+headings[lang][4];
+  $('#empty').hidden=count!==0;
+}
+function render(){rows.forEach(row=>row.translate());search();}
+query.addEventListener('input',search);
+filter.addEventListener('change',search);
+$('.reset').addEventListener('click',()=>{query.value='';filter.value='';search();query.focus();});
+localize(lang);
+})();
+</script>
+</body>
+</html>
