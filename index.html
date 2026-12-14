@@ -154,7 +154,7 @@ h1,h2,h3,p,figure,ul,dl,dd{margin:0}a{color:inherit;text-decoration:none}a,butto
   <section class="chapter" id="theorems" aria-labelledby="lean-title">
     <header><span class="section-no">03</span><h2 id="lean-title" data-t="leanTitle">Lean theorems</h2></header>
     <div>
-      <p class="intro" data-t="intro">Eight selected results from the one- and two-dimensional framework. Search these summaries by text or declaration name; the search does not check hypotheses.</p>
+      <p class="intro" data-t="intro">Ten selected results from the one- and two-dimensional framework. Search these summaries by text or declaration name; the search does not check hypotheses.</p>
       <div class="filters" role="search" data-aria="theorems">
         <div class="search"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m12.4 12.4 5.7 5.7"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query" data-aria="search" placeholder="Keyword or declaration name"></div>
         <div class="choice"><select id="filter" data-aria="filter"><option value="" data-t="all">All conclusions</option><option value="unique" data-t="unique">Existence &amp; uniqueness</option><option value="error" data-t="error">Error estimate</option><option value="exist" data-t="exist">Existence</option><option value="compare" data-t="compare">Comparison</option></select></div>
@@ -165,7 +165,7 @@ h1,h2,h3,p,figure,ul,dl,dd{margin:0}a{color:inherit;text-decoration:none}a,butto
   </section>
   <section class="chapter" id="projects" aria-labelledby="projects-title">
     <header><span class="section-no">04</span><h2 id="projects-title" data-t="projects">Projects</h2></header>
-    <div class="projects"><article class="project"><span class="tag">singular-perturbation-framework</span><h3 data-t="framework">Singular perturbations in Lean 4</h3><p data-t="frameworkText">A library of formal results for 1D and 2D singular perturbation problems (36 production modules, 4,394 indexed public declarations), including the theorems listed above.</p><a class="link" href="https://github.com/xzx-yyds/singular-perturbation-framework" target="_blank" rel="noopener noreferrer" data-t="repo">View repository</a></article>
+    <div class="projects"><article class="project"><span class="tag">singular-perturbation-framework</span><h3 data-t="framework">Singular perturbations in Lean 4</h3><p data-t="frameworkText">A library of formal results for 1D and 2D singular perturbation problems (39 production modules, 4,886 indexed public declarations), including the theorems listed above.</p><a class="link" href="https://github.com/xzx-yyds/singular-perturbation-framework" target="_blank" rel="noopener noreferrer" data-t="repo">View repository</a></article>
     <article class="project"><span class="tag">math-research-skills</span><h3 data-t="tools">Mathematical research tools</h3><p data-t="toolsText">A collection of reusable skills for mathematical research.</p><a class="link" href="https://github.com/xzx-yyds/math-research-skills" target="_blank" rel="noopener noreferrer" data-t="repo">View repository</a></article></div>
   </section>
 </main>
@@ -196,8 +196,8 @@ $('#ref-curve').setAttribute('d',curve(.25));
 slider.addEventListener('input',draw);draw();
 const texts={
   en:{title:'Singular Perturbations & Lean',nav:'Main navigation',language:'Language',epsilon:'Adjust ε',search:'Keyword or declaration name',filter:'Conclusion type'},
-  zh:{title:'奇异摄动与 Lean',nav:'主导航',language:'语言',skip:'跳到正文',research:'研究',papers:'成果',theorems:'定理检索',projects:'项目',field:'奇异摄动 · Lean 4',bio:'我研究奇异摄动反应–扩散–对流方程中薄层的形成，并用 Lean 4 形式化相关数学结果。',explore:'检索 Lean 定理',figure:'图 01 · 内部过渡层',graphTitle:'x = ½ 处的内部过渡层',graphDesc:'ε 越小，实线从 −1 到 1 的过渡越陡。虚线对应固定的 ε = 0.25。',active:'可调 ε',epsilon:'调节 ε',caption:'减小 ε，过渡层随之变窄。此函数仅作示意，不是论文数据，也不是所研究方程的解。',layers:'渐近分析',layersText:'当 ε 趋于零时，解会在哪里急剧变化？我关注边界附近的非对称边界层，以及区域内部的过渡层。',formal:'Lean 4 形式化',formalText:'我用 Lean 4 形式化存在性定理、比较定理和误差估计，明确估计中的哪些常数可以不依赖于 ε。',leanTitle:'Lean 定理检索',intro:'收录一维与二维框架中的 8 条精选定理。可按摘要中的关键词或声明名检索，不自动判定假设是否成立。',search:'关键词或 Lean 声明名',filter:'结论类型',all:'全部结论',unique:'存在唯一性',error:'误差估计',exist:'存在性',compare:'比较原理',clear:'清空筛选',empty:'没有匹配的定理。请缩短关键词或清空筛选。',framework:'奇异摄动 Lean 4 框架',frameworkText:'奇异摄动问题的形式化定理库（共 36 个生产模块、4,394 个公开索引声明），包含上面列出的一维与二维定理。',tools:'数学研究工具',toolsText:'一组可在数学研究中复用的技能与工作方法。',repo:'查看代码仓库',top:'回到顶部'},
-  ru:{title:'Сингулярные возмущения и Lean',nav:'Навигация',language:'Язык',skip:'К содержанию',research:'Исследования',papers:'Публикации',theorems:'Теоремы',projects:'Проекты',field:'Сингулярные возмущения · Lean 4',bio:'Я изучаю формирование тонких слоёв в сингулярно возмущённых уравнениях реакции–диффузии–адвекции и формализую результаты в Lean 4.',explore:'К теоремам Lean',figure:'Рис. 01 · Внутренний слой',graphTitle:'Внутренний переходный слой при x = ½',graphDesc:'При уменьшении ε переход от −1 к 1 становится круче. Пунктир соответствует ε = 0.25.',active:'Переменное ε',epsilon:'Изменить ε',caption:'При уменьшении ε слой сужается. Функция служит иллюстрацией. Это не данные из статей и не решение исследуемого уравнения.',layers:'Асимптотический анализ',layersText:'Где решение резко меняется при ε → 0? Я изучаю асимметричные пограничные слои и переходные слои внутри области.',formal:'Формализация в Lean 4',formalText:'Я формализую теоремы существования и сравнения, а также оценки погрешности с явным указанием констант, не зависящих от ε.',leanTitle:'Теоремы Lean',intro:'Здесь собраны восемь теорем из библиотеки для одномерных и двумерных задач. Поиск по описанию или имени декларации не проверяет выполнение условий.',search:'Ключевое слово или имя',filter:'Тип заключения',all:'Все заключения',unique:'Существование и единственность',error:'Оценка погрешности',exist:'Существование',compare:'Сравнение',clear:'Сбросить фильтры',empty:'Ничего не найдено. Сократите запрос или сбросьте фильтры.',framework:'Сингулярные возмущения в Lean 4',frameworkText:'Библиотека формализованных теорем для одномерных и двумерных сингулярно возмущённых задач (36 производственных модулей, 4394 индексированных публичных деклараций).',tools:'Инструменты для математических исследований',toolsText:'Набор навыков и приёмов для повторного использования в математических исследованиях.',repo:'Репозиторий',top:'Наверх'}
+  zh:{title:'奇异摄动与 Lean',nav:'主导航',language:'语言',skip:'跳到正文',research:'研究',papers:'成果',theorems:'定理检索',projects:'项目',field:'奇异摄动 · Lean 4',bio:'我研究奇异摄动反应–扩散–对流方程中薄层的形成，并用 Lean 4 形式化相关数学结果。',explore:'检索 Lean 定理',figure:'图 01 · 内部过渡层',graphTitle:'x = ½ 处的内部过渡层',graphDesc:'ε 越小，实线从 −1 到 1 的过渡越陡。虚线对应固定的 ε = 0.25。',active:'可调 ε',epsilon:'调节 ε',caption:'减小 ε，过渡层随之变窄。此函数仅作示意，不是论文数据，也不是所研究方程的解。',layers:'渐近分析',layersText:'当 ε 趋于零时，解会在哪里急剧变化？我关注边界附近的非对称边界层，以及区域内部的过渡层。',formal:'Lean 4 形式化',formalText:'我用 Lean 4 形式化存在性定理、比较定理和误差估计，明确估计中的哪些常数可以不依赖于 ε。',leanTitle:'Lean 定理检索',intro:'收录一维与二维框架中的 10 条精选定理。可按摘要中的关键词或声明名检索，不自动判定假设是否成立。',search:'关键词或 Lean 声明名',filter:'结论类型',all:'全部结论',unique:'存在唯一性',error:'误差估计',exist:'存在性',compare:'比较原理',clear:'清空筛选',empty:'没有匹配的定理。请缩短关键词或清空筛选。',framework:'奇异摄动 Lean 4 框架',frameworkText:'奇异摄动问题的形式化定理库（共 39 个生产模块、4,886 个公开索引声明），包含上面列出的一维与二维定理。',tools:'数学研究工具',toolsText:'一组可在数学研究中复用的技能与工作方法。',repo:'查看代码仓库',top:'回到顶部'},
+  ru:{title:'Сингулярные возмущения и Lean',nav:'Навигация',language:'Язык',skip:'К содержанию',research:'Исследования',papers:'Публикации',theorems:'Теоремы',projects:'Проекты',field:'Сингулярные возмущения · Lean 4',bio:'Я изучаю формирование тонких слоёв в сингулярно возмущённых уравнениях реакции–диффузии–адвекции и формализую результаты в Lean 4.',explore:'К теоремам Lean',figure:'Рис. 01 · Внутренний слой',graphTitle:'Внутренний переходный слой при x = ½',graphDesc:'При уменьшении ε переход от −1 к 1 становится круче. Пунктир соответствует ε = 0.25.',active:'Переменное ε',epsilon:'Изменить ε',caption:'При уменьшении ε слой сужается. Функция служит иллюстрацией. Это не данные из статей и не решение исследуемого уравнения.',layers:'Асимптотический анализ',layersText:'Где решение резко меняется при ε → 0? Я изучаю асимметричные пограничные слои и переходные слои внутри области.',formal:'Формализация в Lean 4',formalText:'Я формализую теоремы существования и сравнения, а также оценки погрешности с явным указанием констант, не зависящих от ε.',leanTitle:'Теоремы Lean',intro:'Здесь собраны десять теорем из библиотеки для одномерных и двумерных задач. Поиск по описанию или имени декларации не проверяет выполнение условий.',search:'Ключевое слово или имя',filter:'Тип заключения',all:'Все заключения',unique:'Существование и единственность',error:'Оценка погрешности',exist:'Существование',compare:'Сравнение',clear:'Сбросить фильтры',empty:'Ничего не найдено. Сократите запрос или сбросьте фильтры.',framework:'Сингулярные возмущения в Lean 4',frameworkText:'Библиотека формализованных теорем для одномерных и двумерных сингулярно возмущённых задач (39 производственных модулей, 4886 индексированных публичных деклараций).',tools:'Инструменты для математических исследований',toolsText:'Набор навыков и приёмов для повторного использования в математических исследованиях.',repo:'Репозиторий',top:'Наверх'}
 };
 texts.en.pubFilter='Filter publications by type';
 Object.assign(texts.zh,{
@@ -235,7 +235,7 @@ function localize(next){
   render();
 }
 document.querySelectorAll('.languages button').forEach(el=>el.addEventListener('click',()=>localize(el.lang)));
-const sourceRoot='https://github.com/xzx-yyds/singular-perturbation-framework/blob/c5e89133df12393911a712a28b3f18a2a69c5c89/SingularPerturbation/Framework/';
+const sourceRoot='https://github.com/xzx-yyds/singular-perturbation-framework/blob/f3b2dff0f849ae4edd9cd890b75f3e4ee3762088/SingularPerturbation/Framework/';
 const headings={
   en:['Hypotheses · summary','Conclusion','Lean declaration name','View source','results'],
   zh:['条件摘要','结论','Lean 声明名','查看源码','条定理'],
@@ -292,35 +292,55 @@ const theorems=[
     ru:['Поточечные оценки по обе стороны границы раздела',
         'Диффузия и веса потоков положительны, дрейф ограничен, реакция неотрицательна. Три профиля одной задачи обладают требуемой регулярностью и непрерывны на границе раздела. Выполнены два соотношения ComparisonLE, включая обратный порядок скачков потоков.',
         'На каждом замкнутом отрезке средний профиль поточечно заключён между двумя другими. Это не доказывает существование.']},
-  {type:'unique',name:'M6a2D.StripSeries.solve',file:'TwoDim/StripFourierSeries.lean#L503',keywords:'2D strip Fourier cosine sine infinite series 二维 周期条带 余弦模态 级数 полоса ряды Фурье',
+  {type:'unique',name:'M6a2D.StripSeries.solve',file:'TwoDim/StripFourierSeries.lean#L503',keywords:'2D strip Fourier cosine sine infinite series Raw Recovers 二维 周期条带 余弦模态 级数 полоса ряды Фурье',
     en:['2D periodic strip infinite Fourier modal solver',
-        'Screened Poisson problem −ε² Δu + c u = F(x, y) on [0, 1] × (ℝ / 2πℤ) with ε, c > 0, Dirichlet traces G, H, and cosine/sine mode channels whose source envelopes T k and boundary envelopes (1 + k²) B k are summable and pointwise recover F, G, H.',
-        'Constructs the classical StripEllipticSolution from exact Green-function mode amplitudes and proves uniqueness among all classical strip solutions on the closed strip.'],
+        'Screened Poisson problem −ε² Δu + c u = F(x, y) on [0, 1] × (ℝ / 2πℤ) with ε, c > 0, Dirichlet traces G, H, and explicit Raw/Recovers Fourier series hypotheses (T k and (1 + k²) B k summable, pointwise recovering F, G, H).',
+        'Constructs the classical StripEllipticSolution from exact Green-function mode amplitudes and proves closed-strip uniqueness. For general polynomial decay (p > 3) and advective comparison/series, see StripPolyAsymptotics and AdvectiveStripSeries.'],
     zh:['二维周期带无穷余弦/正弦模态存在唯一性',
-        '二维 2π-周期条带问题 −ε² Δu + c u = F(x, y)（ε, c > 0）配 Dirichlet 边界 G, H，要求源与边界余弦/正弦模态满足 T k 与 (1 + k²) B k 可和且逐点恢复 F, G, H。',
-        '由一维 Green 模态显式构造古典二维带解，并证明其在所有古典带解中在闭带上唯一。'],
+        '二维 2π-周期条带问题 −ε² Δu + c u = F(x, y)（ε, c > 0）配 Dirichlet 边界 G, H，需满足 Raw/Recovers 级数假设（T k 与 (1 + k²) B k 可和且逐点恢复 F, G, H）。',
+        '由一维 Green 模态显式构造古典二维带解，并证明其在闭带上唯一；多项式衰减（p > 3）与含对流级数分别由 StripPolyAsymptotics 与 AdvectiveStripSeries 提供。'],
     ru:['Бесконечные ряды Фурье на 2π-периодической полосе',
-        'Задача −ε² Δu + c u = F(x, y) на [0, 1] × (ℝ / 2πℤ) при ε, c > 0 с условиями Дирихле G, H и косинус/синус-каналами, для которых ряды из T k и (1 + k²) B k сходятся и поточечно восстанавливают F, G, H.',
-        'Строит классическое решение StripEllipticSolution по точным модам функции Грина и доказывает его единственность на замкнутой полосе.']},
-  {type:'error',name:'M6a2D.StripAsymptotics.allPositive',file:'TwoDim/StripCompositeAsymptotics.lean#L429',keywords:'2D strip O(ε²) uniform composite boundary layer 二维 复合渐近 二阶误差 полоса пограничный слой',
-    en:['All-positive-parameter O(ε²) error on a 2D periodic strip',
-        'Any c > 0 for the periodic strip problem −ε² Δu + c u = 1 / (2 − x cos y) with u(0, y) = 1 / (2 − cos y) and u(1, y) = 0.',
-        'Produces K₀ > 0 depending only on c such that for every ε > 0, the infinite cosine-series solution exists, is unique, and stays within K₀ ε² of the explicit composite boundary-layer approximation on the closed strip.'],
-    zh:['二维周期带全正参数一致 O(ε²) 复合渐近误差',
-        '对任意 c > 0，考虑 2π-周期带上的 −ε² Δu + c u = 1 / (2 − x cos y)，左端 u(0, y) = 1 / (2 − cos y)，右端 u(1, y) = 0。',
-        '给出仅依赖 c 的常数 K₀ > 0，使对全部 ε > 0 无穷余弦级数解存在、唯一，且在闭带上与显式复合边界层近似之差不超过 K₀ ε²。'],
-    ru:['Равномерная оценка O(ε²) при всех ε, c > 0 на периодической полосе',
-        'Для любого c > 0 рассматривается задача −ε² Δu + c u = 1 / (2 − x cos y) на периодической полосе с u(0, y) = 1 / (2 − cos y) и u(1, y) = 0.',
-        'Предъявляет константу K₀ > 0, зависящую лишь от c, так что при всех ε > 0 решение в виде косинус-ряда существует, единственно и отличается от явного составного приближения не более чем на K₀ ε².']},
-  {type:'error',name:'M7a1D.CompositeJet.jetDifference',file:'OneDim/CompositeJetDifference.lean#L199',keywords:'composite jet third order exponential decay 复合函数 三阶导数 指数衰减 композиция производные',
+        'Задача −ε² Δu + c u = F(x, y) на [0, 1] × (ℝ / 2πℤ) при ε, c > 0 с условиями Дирихле G, H и гипотезами рядов Raw/Recovers (сходимость T k и (1 + k²) B k и поточечное восстановление F, G, H).',
+        'Строит классическое решение StripEllipticSolution по точным модам функции Грина и доказывает единственность на замкнутой полосе. Для полиномиального убывания (p > 3) и адвекции см. StripPolyAsymptotics и AdvectiveStripSeries.']},
+  {type:'error',name:'M6a2D.StripAsymptotics.allPositive',file:'TwoDim/StripCompositeAsymptotics.lean#L429',keywords:'2D strip O(ε²) uniform composite boundary layer benchmark strip_elliptic_dirichlet_error_bound 二维 复合渐近 二阶误差 полоса пограничный слой',
+    en:['Benchmark O(ε²) error on a 2D periodic strip',
+        'Any c > 0 for the specific benchmark problem −ε² Δu + c u = 1 / (2 − x cos y) with u(0, y) = 1 / (2 − cos y) and u(1, y) = 0.',
+        'Builds the explicit composite V and K₀ > 0 depending only on c for this benchmark (f, g, 0) across all ε > 0. The general transferable comparison tool is strip_elliptic_dirichlet_error_bound, and general polynomial/advective problems use StripPolyAsymptotics, AdvectiveStripSeries, and AsymmetricStripLayers.'],
+    zh:['二维周期带基准算例全正参数一致 O(ε²) 复合渐近误差',
+        '对任意 c > 0，针对指定基准问题 (f, g, 0)：2π-周期带上的 −ε² Δu + c u = 1 / (2 − x cos y)，左端 u(0, y) = 1 / (2 − cos y)，右端 u(1, y) = 0。',
+        '为该指定基准给出显式复合近似 V 与仅依赖 c 的常数 K₀ > 0，使对全部 ε > 0 误差不超过 K₀ ε²。一般可迁移工具为 strip_elliptic_dirichlet_error_bound 及 StripPolyAsymptotics、AdvectiveStripSeries、AsymmetricStripLayers。'],
+    ru:['Эталонная оценка O(ε²) при всех ε, c > 0 на периодической полосе',
+        'Для любого c > 0 рассматривается конкретная эталонная задача (f, g, 0): −ε² Δu + c u = 1 / (2 − x cos y) на периодической полосе с u(0, y) = 1 / (2 − cos y) и u(1, y) = 0.',
+        'Предъявляет явное приближение V и константу K₀ > 0 (зависящую лишь от c) для этого эталона при всех ε > 0. Общие переносимые инструменты — strip_elliptic_dirichlet_error_bound, StripPolyAsymptotics, AdvectiveStripSeries и AsymmetricStripLayers.']},
+  {type:'error',name:'M6a2D.StripPoly.poly_allPositive',file:'TwoDim/StripPolyAsymptotics.lean#L397',keywords:'2D strip polynomial decay p>3 O(ε²) general composite boundary layer 多项式衰减 二维周期条带 一般复合渐近 二阶误差 полиномиальное убывание полоса',
+    en:['General 2D strip O(ε²) error under polynomial Fourier decay (p > 3)',
+        'General C² strip data (CompositeData with f, gL, gR and uniform bounds) together with cosine/sine channels (PolyDecay with exponent p > 3) satisfying Recovers and any c > 0.',
+        'Constructs K = errorConstant D c > 0 independent of ε such that for all ε > 0, the Fourier series solution exists, is unique on the closed strip, and stays within K ε² of the explicit two-sided composite approximation.'],
+    zh:['二维周期带多项式衰减（p > 3）一般 O(ε²) 一致误差定理',
+        '一般二阶光滑条带数据 CompositeData（含内部源 f 与双边 Dirichlet 边界 gL, gR 的一致界）、满足 p > 3 移位幂包络的余弦/正弦通道 PolyDecay，以及正反应参数 c > 0。',
+        '先于 ε 给出仅依赖数据界与 c 的常数 K = errorConstant D c > 0，使对全部 ε > 0 级数真解存在、在闭带上唯一，且与双侧边界层复合近似之差一致不超过 K ε²。'],
+    ru:['Общая оценка O(ε²) на 2D полосе при полиномиальном убывании (p > 3)',
+        'Гладкие данные полосы CompositeData (общий источник f и двусторонние данные Дирихле gL, gR), каналы Фурье PolyDecay с показателем p > 3, удовлетворяющие Recovers, и любое c > 0.',
+        'Находит константу K = errorConstant D c > 0, не зависящую от ε, так что при всех ε > 0 решение ряда Фурье существует, единственно на замкнутой полосе и отличается от составного приближения не более чем на K ε².']},
+  {type:'error',name:'M6a2D.AdvectiveStrip.balanced_allPositive',file:'TwoDim/AsymmetricStripLayers.lean#L446',keywords:'2D strip advection asymmetric boundary layers balanced strong outflow strong_allPositive transport_strong_allPositive 对流 非对称边界层 平衡对流 强对流 流出层 адвекция пограничный слой',
+    en:['Asymmetric advective boundary layers on a 2D periodic strip (balanced & strong advection)',
+        'Balanced advection (−ε² Δu + ε a uₓ + c u = f with AdvectiveCompositeData and p > 3 PolyDecay) or strong advection (−ε Δu + a uₓ + c u = f with a, c > 0 and StrongData / TransportData).',
+        'balanced_allPositive gives ε-independent K₁ ≥ 0, K₂ > 0 with error ≤ K₁ ε + K₂ ε² (or O(ε²) via balanced_quadratic_allPositive when fₓ = 0), while strong_allPositive and transport_strong_allPositive give O(ε) outflow-layer error for all ε > 0, tied to the same unique Fourier solution.'],
+    zh:['含对流二维周期带双非对称边界层（平衡对流双侧层与强对流单侧流出层）',
+        '平衡对流 −ε² Δu + ε a uₓ + c u = f（AdvectiveCompositeData 与 p > 3 通道 PolyDecay），或强对流 −ε Δu + a uₓ + c u = f（a, c > 0，配 StrongData 或积分因子构造 TransportData）。',
+        'balanced_allPositive 对所有 ε > 0 给出与 ε 无关的 K₁ ≥ 0、K₂ > 0 使误差 ≤ K₁ ε + K₂ ε²（fₓ = 0 时 balanced_quadratic_allPositive 给一致 O(ε²)）；strong_allPositive 与 transport_strong_allPositive 对单侧流出层给出全正 ε 一致 O(ε) 误差，并绑定同一唯一级数真解。'],
+    ru:['Несимметричные пограничные слои на 2D полосе с адвекцией (сбалансированный и сильный режимы)',
+        'Сбалансированная адвекция −ε² Δu + ε a uₓ + c u = f (AdvectiveCompositeData и каналы PolyDecay, p > 3) или сильная адвекция −ε Δu + a uₓ + c u = f (a, c > 0, StrongData / TransportData).',
+        'balanced_allPositive даёт не зависящие от ε константы K₁ ≥ 0, K₂ > 0 с погрешностью K₁ ε + K₂ ε² (и O(ε²) в balanced_quadratic_allPositive при fₓ = 0), а strong_allPositive и transport_strong_allPositive дают равномерную оценку O(ε) для выходного слоя при всех ε > 0.']},
+  {type:'error',name:'M7a1D.CompositeJet.jetDifference',file:'OneDim/CompositeJetDifference.lean#L263',keywords:'composite jet jetDifferenceCore third order exponential decay 复合函数 三阶导数 指数衰减 композиция производные',
     en:['Third-order composite jet difference preserving exponential decay',
-        'Nonnegative bounds L, B, M; two C³ curves z₀, z₁ : ℝ → ℝ⁴ with derivatives bounded by L(1 + |ξ|)ʲ (1 ≤ j ≤ 3), difference bounded by B exp(−c|ξ|) (0 ≤ j ≤ 3), and C⁴ function F with 1st–4th operator norms bounded by M on segments.',
+        'Nonnegative bounds L, B, M; two C³ curves z₀, z₁ : ℝ → ℝ⁴ with derivatives bounded by L(1 + |ξ|)ʲ (1 ≤ j ≤ 3) and difference bounded by B exp(−c|ξ|) (0 ≤ j ≤ 3), and C⁴ function F with 1st–4th operator norms bounded by M on segments (core lemma jetDifferenceCore removes unused parameters).',
         'Produces K = M B (1 + 7L + 6L² + L³) independent of c, ξ, e such that F(z₁) − F(z₀) is C³ on [0, e] with j-th derivatives bounded by K(1 + |ξ|)ʲ exp(−c|ξ|) for 0 ≤ j ≤ 3.'],
     zh:['三阶复合函数差保持指数衰减的一致估计',
-        '非负常数 L, B, M；两条 C³ 曲线在 [0, e] 上 1–3 阶导数受 L(1+|ξ|)ʲ 控制、0–3 阶差受 B exp(−c|ξ|) 控制，F 在连接线段上为 C⁴ 且 1–4 阶算子范数受 M 控制。',
+        '非负常数 L, B, M；两条 C³ 曲线在 [0, e] 上 1–3 阶导数受 L(1+|ξ|)ʲ 控制、0–3 阶差受 B exp(−c|ξ|) 控制，F 在连接线段上为 C⁴ 且 1–4 阶算子范数受 M 控制（核心引理 jetDifferenceCore 已去除多余形参）。',
         '给出仅依赖 L, B, M 的常数 K = M B (1 + 7L + 6L² + L³)，使 F(z₁) − F(z₀) 在 [0, e] 上为 C³ 且 0–3 阶导数均不超过 K(1+|ξ|)ʲ exp(−c|ξ|)。'],
     ru:['Оценка разности композиций до третьего порядка с экспоненциальным затуханием',
-        'Неотрицательные L, B, M; две кривые класса C³ с производными порядка 1–3 до L(1+|ξ|)ʲ, разностями порядка 0–3 до B exp(−c|ξ|) и функция F класса C⁴ с операторными нормами до M на отрезках.',
+        'Неотрицательные L, B, M; две кривые класса C³ с производными порядка 1–3 до L(1+|ξ|)ʲ, разностями порядка 0–3 до B exp(−c|ξ|) и функция F класса C⁴ с операторными нормами до M на отрезках (основная лемма jetDifferenceCore не содержит неиспользуемых параметров).',
         'Даёт K = M B (1 + 7L + 6L² + L³), не зависящую от c, ξ, e, такую, что F(z₁) − F(z₀) принадлежит C³ на [0, e] и её производные порядка 0–3 не превосходят K(1+|ξ|)ʲ exp(−c|ξ|).']}
 ];
 const query=$('#query'),filter=$('#filter'),list=$('#results');
